@@ -1,0 +1,101 @@
+Nov 10 08:00:01 SRV-WEB-01 CRON[2118]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Nov 10 08:00:02 SRV-WEB-01 CRON[2118]: pam_unix(cron:session): session closed for user root
+Nov 10 08:14:40 SRV-WEB-01 sshd[2127]: Invalid user git from 192.0.2.114 port 51342
+Nov 10 08:14:42 SRV-WEB-01 sshd[2127]: pam_unix(sshd:auth): check pass; user unknown
+Nov 10 08:14:42 SRV-WEB-01 sshd[2127]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.0.2.114
+Nov 10 08:14:44 SRV-WEB-01 sshd[2127]: Failed password for invalid user git from 192.0.2.114 port 51342 ssh2
+Nov 10 08:14:45 SRV-WEB-01 sshd[2127]: Connection closed by invalid user git 192.0.2.114 port 51342 [preauth]
+Nov 10 08:37:12 SRV-WEB-01 systemd[1]: Starting Daily apt download activities...
+Nov 10 08:37:19 SRV-WEB-01 systemd[1]: apt-daily.service: Deactivated successfully.
+Nov 10 08:37:19 SRV-WEB-01 systemd[1]: Finished Daily apt download activities.
+Nov 10 08:52:03 SRV-WEB-01 sshd[2180]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.0.2.37  user=root
+Nov 10 08:52:05 SRV-WEB-01 sshd[2180]: Failed password for root from 192.0.2.37 port 58598 ssh2
+Nov 10 08:52:06 SRV-WEB-01 sshd[2180]: Connection closed by authenticating user root 192.0.2.37 port 58598 [preauth]
+Nov 10 09:00:01 SRV-WEB-01 CRON[2192]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Nov 10 09:00:02 SRV-WEB-01 CRON[2192]: pam_unix(cron:session): session closed for user root
+Nov 10 09:05:12 SRV-WEB-01 sshd[2200]: Accepted publickey for dev_admin from 10.10.10.30 port 52210 ssh2: RSA SHA256:q8Zp1xT0mYc2vN7kLwR4aBd9eFhJ3sUoGxC5tIyKjPE
+Nov 10 09:05:12 SRV-WEB-01 sshd[2200]: pam_unix(sshd:session): session opened for user dev_admin(uid=1001) by (uid=0)
+Nov 10 09:05:12 SRV-WEB-01 systemd-logind[701]: New session 21 of user dev_admin.
+Nov 10 09:06:40 SRV-WEB-01 sudo:  dev_admin : TTY=pts/0 ; PWD=/home/dev_admin ; USER=root ; COMMAND=/usr/bin/apt update
+Nov 10 09:06:40 SRV-WEB-01 sudo: pam_unix(sudo:session): session opened for user root(uid=0) by dev_admin(uid=1001)
+Nov 10 09:06:58 SRV-WEB-01 sudo: pam_unix(sudo:session): session closed for user root
+Nov 10 09:14:30 SRV-WEB-01 sudo:  dev_admin : TTY=pts/0 ; PWD=/home/dev_admin ; USER=root ; COMMAND=/usr/bin/apt upgrade -y
+Nov 10 09:14:30 SRV-WEB-01 sudo: pam_unix(sudo:session): session opened for user root(uid=0) by dev_admin(uid=1001)
+Nov 10 09:16:12 SRV-WEB-01 sudo: pam_unix(sudo:session): session closed for user root
+Nov 10 09:20:44 SRV-WEB-01 sudo:  dev_admin : TTY=pts/0 ; PWD=/home/dev_admin ; USER=root ; COMMAND=/usr/bin/tail -n 100 /var/log/nginx/error.log
+Nov 10 09:20:44 SRV-WEB-01 sudo: pam_unix(sudo:session): session opened for user root(uid=0) by dev_admin(uid=1001)
+Nov 10 09:20:44 SRV-WEB-01 sudo: pam_unix(sudo:session): session closed for user root
+Nov 10 09:23:10 SRV-WEB-01 sudo:  dev_admin : TTY=pts/0 ; PWD=/home/dev_admin ; USER=root ; COMMAND=/usr/bin/systemctl restart nginx
+Nov 10 09:23:10 SRV-WEB-01 sudo: pam_unix(sudo:session): session opened for user root(uid=0) by dev_admin(uid=1001)
+Nov 10 09:23:11 SRV-WEB-01 sudo: pam_unix(sudo:session): session closed for user root
+Nov 10 09:27:03 SRV-WEB-01 sudo:  dev_admin : TTY=pts/0 ; PWD=/home/dev_admin ; USER=root ; COMMAND=/usr/bin/journalctl -u mysql --no-pager -n 50
+Nov 10 09:27:03 SRV-WEB-01 sudo: pam_unix(sudo:session): session opened for user root(uid=0) by dev_admin(uid=1001)
+Nov 10 09:27:03 SRV-WEB-01 sudo: pam_unix(sudo:session): session closed for user root
+Nov 10 09:30:01 SRV-WEB-01 CRON[2237]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Nov 10 09:30:01 SRV-WEB-01 CRON[2238]: (root) CMD (/usr/bin/tar -czf /var/backups/www-daily.tar.gz /var/www/html)
+Nov 10 09:30:09 SRV-WEB-01 CRON[2237]: pam_unix(cron:session): session closed for user root
+Nov 10 09:38:02 SRV-WEB-01 sshd[2200]: Received disconnect from 10.10.10.30 port 52210:11: disconnected by user
+Nov 10 09:38:02 SRV-WEB-01 sshd[2200]: Disconnected from user dev_admin 10.10.10.30 port 52210
+Nov 10 09:38:02 SRV-WEB-01 sshd[2200]: pam_unix(sshd:session): session closed for user dev_admin(uid=1001)
+Nov 10 09:38:02 SRV-WEB-01 systemd-logind[701]: Removed session 21.
+Nov 10 09:48:27 SRV-WEB-01 sshd[2242]: Invalid user git from 192.0.2.119 port 47805
+Nov 10 09:48:29 SRV-WEB-01 sshd[2242]: pam_unix(sshd:auth): check pass; user unknown
+Nov 10 09:48:29 SRV-WEB-01 sshd[2242]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.0.2.119
+Nov 10 09:48:31 SRV-WEB-01 sshd[2242]: Failed password for invalid user git from 192.0.2.119 port 47805 ssh2
+Nov 10 09:48:32 SRV-WEB-01 sshd[2242]: Connection closed by invalid user git 192.0.2.119 port 47805 [preauth]
+Nov 10 10:00:01 SRV-WEB-01 CRON[2270]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Nov 10 10:00:02 SRV-WEB-01 CRON[2270]: pam_unix(cron:session): session closed for user root
+Nov 10 10:02:51 SRV-WEB-01 sshd[2301]: Connection closed by 192.0.2.9 port 51044 [preauth]
+Nov 10 10:21:05 SRV-WEB-01 sshd[2314]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=203.0.113.88  user=root
+Nov 10 10:21:07 SRV-WEB-01 sshd[2314]: Failed password for root from 203.0.113.88 port 50100 ssh2
+Nov 10 10:21:09 SRV-WEB-01 sshd[2314]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=203.0.113.88  user=root
+Nov 10 10:21:11 SRV-WEB-01 sshd[2314]: Failed password for root from 203.0.113.88 port 50100 ssh2
+Nov 10 10:21:13 SRV-WEB-01 sshd[2314]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=203.0.113.88  user=root
+Nov 10 10:21:15 SRV-WEB-01 sshd[2314]: Failed password for root from 203.0.113.88 port 50100 ssh2
+Nov 10 10:21:16 SRV-WEB-01 sshd[2314]: Connection closed by authenticating user root 203.0.113.88 port 50100 [preauth]
+Nov 10 10:21:19 SRV-WEB-01 sshd[2317]: Invalid user admin from 203.0.113.88 port 50102
+Nov 10 10:21:19 SRV-WEB-01 sshd[2317]: pam_unix(sshd:auth): check pass; user unknown
+Nov 10 10:21:19 SRV-WEB-01 sshd[2317]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=203.0.113.88
+Nov 10 10:21:21 SRV-WEB-01 sshd[2317]: Failed password for invalid user admin from 203.0.113.88 port 50102 ssh2
+Nov 10 10:21:22 SRV-WEB-01 sshd[2317]: Connection closed by invalid user admin 203.0.113.88 port 50102 [preauth]
+Nov 10 10:21:25 SRV-WEB-01 sshd[2353]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=203.0.113.88  user=dev_admin
+Nov 10 10:21:27 SRV-WEB-01 sshd[2353]: Failed password for dev_admin from 203.0.113.88 port 50104 ssh2
+Nov 10 10:21:29 SRV-WEB-01 sshd[2353]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=203.0.113.88  user=dev_admin
+Nov 10 10:21:31 SRV-WEB-01 sshd[2353]: Failed password for dev_admin from 203.0.113.88 port 50104 ssh2
+Nov 10 10:21:32 SRV-WEB-01 sshd[2353]: Connection closed by authenticating user dev_admin 203.0.113.88 port 50104 [preauth]
+Nov 10 10:44:19 SRV-WEB-01 sshd[2360]: Invalid user user from 192.0.2.9 port 52247
+Nov 10 10:44:21 SRV-WEB-01 sshd[2360]: pam_unix(sshd:auth): check pass; user unknown
+Nov 10 10:44:21 SRV-WEB-01 sshd[2360]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.0.2.9
+Nov 10 10:44:23 SRV-WEB-01 sshd[2360]: Failed password for invalid user user from 192.0.2.9 port 52247 ssh2
+Nov 10 10:44:24 SRV-WEB-01 sshd[2360]: Connection closed by invalid user user 192.0.2.9 port 52247 [preauth]
+Nov 10 11:00:01 SRV-WEB-01 CRON[2366]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Nov 10 11:00:02 SRV-WEB-01 CRON[2366]: pam_unix(cron:session): session closed for user root
+Nov 10 11:12:03 SRV-WEB-01 systemd[1]: Starting Rotate log files...
+Nov 10 11:12:05 SRV-WEB-01 systemd[1]: logrotate.service: Deactivated successfully.
+Nov 10 11:12:05 SRV-WEB-01 systemd[1]: Finished Rotate log files.
+Nov 10 11:19:08 SRV-WEB-01 sshd[2386]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.0.2.76  user=root
+Nov 10 11:19:10 SRV-WEB-01 sshd[2386]: Failed password for root from 192.0.2.76 port 39050 ssh2
+Nov 10 11:19:11 SRV-WEB-01 sshd[2386]: Connection closed by authenticating user root 192.0.2.76 port 39050 [preauth]
+Nov 10 11:42:31 SRV-WEB-01 sshd[2404]: Accepted password for dev_admin from 10.10.10.15 port 49871 ssh2
+Nov 10 11:42:31 SRV-WEB-01 sshd[2404]: pam_unix(sshd:session): session opened for user dev_admin(uid=1001) by (uid=0)
+Nov 10 11:42:31 SRV-WEB-01 systemd-logind[701]: New session 24 of user dev_admin.
+Nov 10 11:43:02 SRV-WEB-01 sudo:  dev_admin : TTY=pts/1 ; PWD=/home/dev_admin ; USER=root ; COMMAND=list
+Nov 10 11:44:15 SRV-WEB-01 sudo:  dev_admin : TTY=pts/1 ; PWD=/home/dev_admin ; USER=root ; COMMAND=/usr/bin/vim -c :!/bin/sh
+Nov 10 11:44:15 SRV-WEB-01 sudo: pam_unix(sudo:session): session opened for user root(uid=0) by dev_admin(uid=1001)
+Nov 10 11:52:36 SRV-WEB-01 sudo: pam_unix(sudo:session): session closed for user root
+Nov 10 11:53:12 SRV-WEB-01 sshd[2404]: Received disconnect from 10.10.10.15 port 49871:11: disconnected by user
+Nov 10 11:53:12 SRV-WEB-01 sshd[2404]: Disconnected from user dev_admin 10.10.10.15 port 49871
+Nov 10 11:53:12 SRV-WEB-01 sshd[2404]: pam_unix(sshd:session): session closed for user dev_admin(uid=1001)
+Nov 10 11:53:12 SRV-WEB-01 systemd-logind[701]: Removed session 24.
+Nov 10 11:58:41 SRV-WEB-01 sshd[2408]: Invalid user mysql from 192.0.2.158 port 49774
+Nov 10 11:58:43 SRV-WEB-01 sshd[2408]: pam_unix(sshd:auth): check pass; user unknown
+Nov 10 11:58:43 SRV-WEB-01 sshd[2408]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.0.2.158
+Nov 10 11:58:45 SRV-WEB-01 sshd[2408]: Failed password for invalid user mysql from 192.0.2.158 port 49774 ssh2
+Nov 10 11:58:46 SRV-WEB-01 sshd[2408]: Connection closed by invalid user mysql 192.0.2.158 port 49774 [preauth]
+Nov 10 12:00:01 SRV-WEB-01 CRON[2440]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Nov 10 12:00:02 SRV-WEB-01 CRON[2440]: pam_unix(cron:session): session closed for user root
+Nov 10 12:21:16 SRV-WEB-01 sshd[2463]: Invalid user git from 192.0.2.64 port 53639
+Nov 10 12:21:18 SRV-WEB-01 sshd[2463]: pam_unix(sshd:auth): check pass; user unknown
+Nov 10 12:21:18 SRV-WEB-01 sshd[2463]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.0.2.64
+Nov 10 12:21:20 SRV-WEB-01 sshd[2463]: Failed password for invalid user git from 192.0.2.64 port 53639 ssh2
+Nov 10 12:21:21 SRV-WEB-01 sshd[2463]: Connection closed by invalid user git 192.0.2.64 port 53639 [preauth]
