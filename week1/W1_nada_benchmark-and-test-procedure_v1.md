@@ -83,3 +83,7 @@ Mahmoud's Llama/Mistral pairs are directly comparable: for every task, the paire
 - Phi-3 trial outputs are scored separately and contain Evaluation Records.
 - A three-model ranking is published only after all three models run the same five requests.
 - Mina cross-reviews the final accuracy review.
+
+## Post-benchmark benign control
+
+TR-04 is a separate Week 2 benign-alert control, not a replacement benchmark task. Mahmoud completed Llama and Mistral runs on the identical SIEM-3107 input on 2026-12-01. Nada reviewed both outputs as correct Benign/Low classifications. This establishes that both models did not simply treat every alert as malicious; it does not change the Week 1 five-task scores or create a three-model ranking.

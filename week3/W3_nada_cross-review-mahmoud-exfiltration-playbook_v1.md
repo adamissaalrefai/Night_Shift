@@ -3,7 +3,7 @@
 - **Reviewer:** Nada - Playbook, Detection and Reporting Lead
 - **Reviewed artifact:** `W3_mahmoud_exfiltration-playbook_v1.md`, branch `week1/mahmoud-benchmark`, commit `5690367`
 - **Date:** 2026-12-01 UTC
-- **Decision:** Accept with corrections before final integration.
+- **Decision:** v1 accepted with corrections; v2 accepted after re-review.
 
 ## Strengths
 
@@ -26,3 +26,18 @@ The playbook contains the required trigger, enrichment, decision points, contain
 |---|---|---|
 | Nada | Corrections issued | 2026-12-01 |
 | Mahmoud | Pending acknowledgement / revision | |
+
+## V2 follow-up review
+
+**Reviewed artifact:** `W3_mahmoud_exfiltration-playbook_v2.md`, branch `week1/mahmoud-benchmark`, commit `e8cc1f9`.
+
+All six v1 corrections are closed:
+
+- TI reputation is clearly simulated/not evidenced.
+- Placeholder hashes are not presented as validated malware or archive hashes.
+- The case is titled suspected exfiltration/large transfer, not confirmed data loss.
+- Scenario-only user/path fields are labeled and separated from network evidence.
+- Block, isolation, and ticket actions are clearly tabletop/mock results.
+- Date and infrastructure conflicts are preserved and disclosed.
+
+**Nada v2 decision:** Accept for the Week 3 merged-playbook package as a documented tabletop/mock workflow. It must not be represented as a live SOAR deployment or proof of data loss.

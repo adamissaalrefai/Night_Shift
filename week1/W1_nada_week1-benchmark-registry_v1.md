@@ -58,3 +58,12 @@ Adam supplied Phi-3 trials for all five task types. They are valid raw trial art
 | Adam Phi-3 trials | 1.8 | 1.9 | 1.8 | 0 / 11 | Separate trial set; do not compare its averages to Mahmoud's set. |
 
 Adam also has eight Llama runs on the same inputs as eight Phi-3 trials. They may support an eight-run Llama-vs-Phi-3 comparison after full review, but not a three-model ranking because Mistral did not run those inputs.
+
+## Benign-control validation (TR-04)
+
+Mahmoud ran the shared benign SIEM-3107 scheduled-backup decoy on 2026-12-01 with the agreed settings (context 8192, temperature 0.2, seed 42). The requests have the same embedded input and input hash. Nada's human review confirms that both outputs choose the expected **Benign Activity / Low** verdict and do not recommend disruptive containment.
+
+| Model | Request / output ID | Human review result | Scope limit |
+|---|---|---|---|
+| Llama 3.1 8B | `20261201-w2-tr04-benign-decoy-llama31` | Pass - correct benign classification | One alert control; not a replacement for full Week 2 scoring. |
+| Mistral 7B | `20261201-w2-tr04-benign-decoy-mistral7b` | Pass - correct benign classification | One alert control; not a replacement for full Week 2 scoring. |

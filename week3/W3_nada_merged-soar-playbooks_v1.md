@@ -9,7 +9,7 @@
 | Phishing | Mina | Not received on fetched branches | Not assessable | Pending |
 | Malware | Nada | `W3_nada_malware-playbook_v1.md` | Test input absent | Design complete; test pending |
 | Brute force | Adam | Not received on fetched branches | Not assessable | Pending |
-| Data exfiltration | Mahmoud | `W3_mahmoud_exfiltration-playbook_v1.md` | Tabletop/mock evidence claimed; corrections issued | Accept with corrections |
+| Data exfiltration | Mahmoud | `W3_mahmoud_exfiltration-playbook_v2.md` | Tabletop/mock evidence reviewed; limitations disclosed | Accepted for merged package |
 
 ## Common integration rules
 

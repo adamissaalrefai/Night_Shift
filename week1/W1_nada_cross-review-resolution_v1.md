@@ -15,8 +15,8 @@
 
 | Item | Why it cannot be closed by Nada alone | Owner |
 |---|---|---|
-| Add the benign TR-04 run to Llama and Mistral | Requires runner execution on unchanged input/settings | Mahmoud or Nader |
-| Correct TC-05 manifest hash | Requires source request/evidence owner confirmation | Mahmoud |
+| Add the benign TR-04 run to Llama and Mistral | **Closed:** Mahmoud ran both models on unchanged TR-04 input/settings; Nada's output review confirms Benign/Low results. | Mahmoud / Nada |
+| Correct TC-05 manifest hash | **Closed:** Mahmoud corrected both TC-05 request manifests to `70de7ad1...b23eb2ca`. | Mahmoud |
 | Add Evaluation Records to Adam Phi-3 raw outputs | Requires a reviewer to validate each output; raw outputs must not be silently edited | Adam and Mina |
 | Attach Adam raw evidence and answer-key files | The branch references files absent from its evidence folder | Adam |
 | Test Nader threat/report prompt modules on Llama | No matching Llama runs use those modules | Nader |
