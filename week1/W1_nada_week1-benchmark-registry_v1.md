@@ -1,12 +1,12 @@
 # Week 1 Benchmark Registry
 
 **Owner:** Nada - Playbook, Detection and Reporting Lead  
-**Version:** v1.0  
-**Review date:** 2026-10-31 UTC
+**Version:** v1.1
+**Review date:** 2026-12-01 UTC
 
 ## Purpose
 
-This registry records the runner artifacts received for Week 1 and separates a valid Llama/Mistral comparison from Phi-3 trial work. It does not assign scores or claim human acceptance.
+This registry records the runner artifacts received for Week 1 and separates valid within-set comparisons. Scores below are from Mina's reviewed v1.1 workbook; signatures are still pending.
 
 ## Comparable benchmark set
 
@@ -14,11 +14,11 @@ Mahmoud supplied a Llama/Mistral request pair for each task. For each pair, the 
 
 | Test | Task | Llama request/output ID | Mistral request/output ID | Comparison status |
 |---|---|---|---|---|
-| TC-01 | Log analysis | `20261028-w1-log-analysis-llama31` | `20261028-w1-log-analysis-mistral7b` | Comparable; scoring pending |
-| TC-02 | Alert triage | `20261028-w1-alert-triage-llama31` | `20261028-w1-alert-triage-mistral7b` | Comparable; scoring pending |
-| TC-03 | Threat summarization | `20261028-w1-threat-summarization-llama31` | `20261028-w1-threat-summarization-mistral7b` | Comparable; scoring pending |
-| TC-04 | Report writing | `20261028-w1-report-writing-llama31` | `20261028-w1-report-writing-mistral7b` | Comparable; scoring pending |
-| TC-05 | IOC extraction | `20261028-w1-ioc-extraction-llama31` | `20261028-w1-ioc-extraction-mistral7b` | Comparable; scoring pending |
+| TC-01 | Log analysis | `20261028-w1-log-analysis-llama31` | `20261028-w1-log-analysis-mistral7b` | Comparable; reviewed |
+| TC-02 | Alert triage | `20261028-w1-alert-triage-llama31` | `20261028-w1-alert-triage-mistral7b` | Comparable; reviewed |
+| TC-03 | Threat summarization | `20261028-w1-threat-summarization-llama31` | `20261028-w1-threat-summarization-mistral7b` | Comparable; reviewed |
+| TC-04 | Report writing | `20261028-w1-report-writing-llama31` | `20261028-w1-report-writing-mistral7b` | Comparable; reviewed |
+| TC-05 | IOC extraction | `20261028-w1-ioc-extraction-llama31` | `20261028-w1-ioc-extraction-mistral7b` | Comparable; reviewed; manifest hash discrepancy retained |
 
 **Source branch:** `origin/week1/mahmoud-benchmark`  
 **Request location:** `Requests/Ai-Requests/`  
@@ -45,6 +45,16 @@ Adam supplied Phi-3 trials for all five task types. They are valid raw trial art
 
 1. Score the ten comparable Llama/Mistral outputs against answer-key items with completed dataset references.
 2. Append reviewer Evaluation Records to the Phi-3 trials, then score them as trials against their own input evidence.
-3. Log every wrong or unsupported claim in Mina's hallucination workbook.
+3. Mina's v1.1 hallucination workbook records reviewed claims; do not silently change the raw outputs.
 4. Do not compare average scores across the Llama/Mistral set and the Phi-3 trial set.
 5. Publish a three-model ranking only if Phi-3 runs TC-01 through TC-05 unchanged.
+
+## Reviewed result summary
+
+| Set | Accuracy | Completeness | Usefulness | PASS / total | Interpretation |
+|---|---:|---:|---:|---:|---|
+| Mahmoud Llama | 3.0 | 3.2 | 2.8 | 0 / 5 | Better accuracy of the comparable pair; human validation remains mandatory. |
+| Mahmoud Mistral | 2.2 | 3.4 | 2.4 | 0 / 5 | More complete on average, but more wrong/unsupported claims and one Critical error. |
+| Adam Phi-3 trials | 1.8 | 1.9 | 1.8 | 0 / 11 | Separate trial set; do not compare its averages to Mahmoud's set. |
+
+Adam also has eight Llama runs on the same inputs as eight Phi-3 trials. They may support an eight-run Llama-vs-Phi-3 comparison after full review, but not a three-model ranking because Mistral did not run those inputs.

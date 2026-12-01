@@ -1,0 +1,47 @@
+# Final Incident Response Report - Assembly Template
+
+- **Assembler:** Nada - Playbook, Detection and Reporting Lead
+- **Version:** v1.0
+- **Status:** Structure ready; do not label final until the Week 4 simulation is complete and cross-reviewed.
+
+## 1. Executive briefing
+
+Insert the human-validated executive briefing. Separate confirmed impact from suspected impact and record all decision requests.
+
+## 2. Incident scope and methodology
+
+List the simulation window in UTC, evidence sources, collection limits, and the NIST/SANS lifecycle used.
+
+## 3. Detection and triage
+
+Insert Mahmoud's human-reviewed endpoint findings and the validated alert dispositions. Link every statement to an evidence ID or log reference.
+
+## 4. Containment, eradication, and recovery
+
+Insert Adam's approved plan. State whether each action was performed, proposed, or not performed; never infer completion from an AI draft.
+
+## 5. Forensic evidence summary
+
+Insert Nader's evidence summary with hashes, collector, source, and timestamp for each artifact.
+
+## 6. Timeline
+
+Insert Mina's finalized UTC timeline. Reconcile conflicts rather than silently adjusting timestamps.
+
+## 7. AI-assisted reporting and validation
+
+List each AI request/output used, the model/settings, human reviewer, corrections made, and hallucination-log references.
+
+## 8. Lessons learned and improvement plan
+
+Insert Mina's lessons learned and measurable detection/playbook improvements, owners, and target dates.
+
+## 9. Sign-off
+
+| Section | Owner | Cross-reviewer | Status |
+|---|---|---|---|
+| Executive briefing / assembly | Nada | Mina | Pending simulation |
+| Detection and triage | Mahmoud | Nada | Pending simulation |
+| Containment/recovery | Adam | Mahmoud | Pending simulation |
+| Forensics | Nader | Adam | Pending simulation |
+| Timeline / lessons / AI accuracy statistics | Mina | Nader | Pending simulation |

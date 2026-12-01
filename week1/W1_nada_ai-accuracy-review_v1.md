@@ -1,8 +1,8 @@
 # Week 1 - AI Accuracy Review
 
 **Owner:** Nada - Playbook, Detection and Reporting Lead  
-**Version:** v1.1
-**Status:** Execution review complete; numerical scoring and final acceptance pending Mina's validation.
+**Version:** v1.2
+**Status:** Scoring incorporated from Mina's v1.1 cross-review; final author/reviewer signatures remain pending.
 **Review scope:** Llama 3.1 8B Instruct (primary), Mistral 7B, and Phi-3 Mini on the five agreed Week 1 tasks.
 
 ## Purpose
@@ -25,17 +25,17 @@ Document whether the local models produce accurate, complete, useful, and eviden
 |---|---|
 | Llama/Mistral requests and outputs | Ten received from `origin/week1/mahmoud-benchmark`; five matched task pairs |
 | Phi-3 requests and outputs | Eleven trial runs received from `origin/Adam/Week1`; five task types covered |
-| Mina's answer key | Draft received; dataset-reference columns and cross-review remain open |
-| Mina's scoring rubric | Workbook received; all real scoring rows are blank |
-| Hallucination log | Workbook received; no reviewed runner findings entered |
+| Mina's answer key | v1.1 received; dataset references are filled; Nader cross-review is still requested |
+| Mina's scoring rubric | v1.1 received; reviewed Week 1 scores available |
+| Hallucination log | v1.1 received; 116 reviewed rows recorded (43 Mahmoud-set; 73 Adam-set) |
 
 ## Results summary
 
 | Model | Tests completed / 5 | Mean accuracy | Mean completeness | Mean usefulness | Automatic failures | Overall finding |
 |---|---:|---:|---:|---:|---:|---|
-| Llama 3.1 8B Q4_K_M | 5 of 5 | Not scored | Not scored | Not scored | Not determined | Directly comparable with Mistral after scoring |
-| Mistral 7B | 5 of 5 | Not scored | Not scored | Not scored | Not determined | Directly comparable with Llama after scoring |
-| Phi-3 Mini | 5 task types, 11 trials | Not scored | Not scored | Not scored | Not determined | Separate trial set; exclude from three-model ranking |
+| Llama 3.1 8B Q4_K_M | 5 of 5 | 3.0 | 3.2 | 2.8 | 6 wrong / 7 unsupported; 0 critical | Directly comparable with Mistral; ahead on accuracy but all five runs fail the zero-tolerance gate |
+| Mistral 7B | 5 of 5 | 2.2 | 3.4 | 2.4 | 16 wrong / 5 unsupported; 1 critical | Directly comparable with Llama; slightly higher completeness but lower accuracy |
+| Phi-3 Mini | 5 task types, 11 trials | 1.8 | 1.9 | 1.8 | 0 of 11 pass | Separate trial set; never include in a three-model ranking |
 
 ## Required analysis after scoring
 
@@ -54,7 +54,7 @@ Execution coverage exists for all five tasks. Mahmoud's Llama/Mistral task pairs
 
 ### Accuracy and evidence-traceability failures
 
-No final numerical finding is reported. Mina's scoring rows are blank and the answer key still lacks dataset references. Adam's raw Phi-3 outputs also lack the mandatory Evaluation Record. A sampled earlier Phi-3 log-analysis output contained evidence and ATT&CK errors; it must be entered in the hallucination log during review rather than silently edited.
+All ten Mahmoud benchmark outputs fail the zero-tolerance PASS/FAIL gate, so PASS/FAIL alone does not rank the models. Llama is preferable on this small, one-run-per-task set because it has fewer wrong/unsupported claims and no critical error; this is not approval for unsupervised use. Adam's raw Phi-3 outputs still lack the mandatory Evaluation Record. Confirmed Phi-3 errors include externalizing an internal login, an invalid ATT&CK mapping, degenerate invented timeline events, a nonexistent user/IP, and false accusations against benign IPs.
 
 ### Prompt or process improvements
 
@@ -62,15 +62,15 @@ Keep seed 42, the no-SYSTEM Modelfile rule, and the pasted shared prompt. Standa
 
 ### Week 2 recommendation
 
-Use Llama 3.1 8B as the agreed operational model only after human validation. Retain the request queue, evidence manifest, Evaluation Record, Mina's answer key, and hallucination log for every Week 2 AI-assisted finding.
+Use Llama 3.1 8B only as the agreed operational drafting model and only with human validation. Retain the request queue, evidence manifest, Evaluation Record, Mina's answer key, and hallucination log for every Week 2 AI-assisted finding. A benign control must be run on Llama and Mistral before any claim about false-positive resistance.
 
 ## Final approval
 
 | Item | Reviewer | Status | Date UTC |
 |---|---|---|---|
 | Benchmark execution inventory complete | Nada | Complete | 2026-10-31 |
-| Scores and answer-key comparison complete | Mina | Pending | `[pending]` |
-| Accuracy review cross-reviewed | Mina | Pending | `[pending]` |
+| Scores and answer-key comparison complete | Mina / Nader | Evidence complete; signatures pending | `[pending]` |
+| Accuracy review cross-reviewed | Mina | Accept with corrections incorporated; signature pending | `[pending]` |
 | Week 1 review accepted | Team | Pending | `[pending]` |
 
 ## Completion criteria
