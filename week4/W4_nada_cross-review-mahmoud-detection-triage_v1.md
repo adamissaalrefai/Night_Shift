@@ -1,29 +1,21 @@
-# Week 4 Cross-Review - Mahmoud Detection and Triage Section
+# Week 4 Cross-Review - Mahmoud Detection and Triage
 
-- **Reviewer:** Nada - Playbook, Detection and Reporting Lead
-- **Reviewed artifact:** `origin/week1/mahmoud-benchmark:week4/W4_mahmoud_detection-and-triage_v1.md`
-- **Evidence reviewed:** `origin/week1/mahmoud-benchmark:evidence/W4_mahmoud_endpoint-sim-events_2026-12-01T1045Z.log`
+- **Reviewer:** Nada
+- **Artifact:** `origin/week1/mahmoud-benchmark:week4/W4_mahmoud_detection-and-triage_v1.md`
 - **Date:** 2026-12-03 UTC
-- **Decision:** Accept with report-integration notes.
+- **Decision:** Accepted for final-report assembly with limitations.
 
-## What is accepted
+The section cites the synthetic endpoint evidence manifest, separates the benign scheduled-backup control from the suspicious chain, and correctly states that the archive was not inspected and no live containment or ticketing action occurred.
 
-- The section uses UTC timestamps, an evidence manifest, and clear separation between affected internal assets and external observables.
-- It preserves the important limit that the archive contents were not inspected; the 48 MB transfer is therefore suspected exfiltration/large outbound transfer, not confirmed data loss.
-- The benign scheduled-backup control is correctly separated from the suspicious chain.
-- The proposed AI draft is labeled as a draft and the factual table is tied to the synthetic endpoint evidence.
+Required wording in the final report:
 
-## Report-integration notes
-
-1. Retain the author status as draft until Mina completes the AI-draft hallucination audit.
-2. Keep `185.220.101.45:8443` as an observed external destination, but do not state its reputation or malicious ownership without a documented lookup.
-3. Do not state that containment, account disablement, firewall blocking, or recovery occurred. No live action evidence is attached.
-4. Keep the attack-technique mappings as analyst mappings for the synthetic simulation; they are not independent forensic attribution.
-5. The final report must correlate the endpoint timeline with Nader's forthcoming network section and reconcile any missing or conflicting records rather than assuming correlation.
-
-## Sign-off
+- Say **suspected large outbound transfer / suspected exfiltration**, not confirmed data loss.
+- Treat `185.220.101.45:8443` as an observed destination, not proven malicious reputation.
+- Treat payload/archive hashes as unavailable; do not call them malware hashes.
+- Keep `NILETECH\\svc_backup` out of containment because the decoy is benign.
+- Mina must audit the companion AI draft before this section is final.
 
 | Reviewer | Decision | Date UTC |
 |---|---|---|
-| Nada | Accept with report-integration notes | 2026-12-03 |
-| Mina | AI-output hallucination audit pending | |
+| Nada | Accepted with limitations | 2026-12-03 |
+| Mina | AI-draft hallucination audit pending | |

@@ -45,3 +45,13 @@ Insert Mina's lessons learned and measurable detection/playbook improvements, ow
 | Containment/recovery | Adam | Mahmoud | Pending simulation |
 | Forensics | Nader | Adam | Pending simulation |
 | Timeline / lessons / AI accuracy statistics | Mina | Nader | Pending simulation |
+
+## Current handoff inventory (2026-12-03 UTC)
+
+| Required section | Current source | Status |
+|---|---|---|
+| Detection and triage | Mahmoud Week 4 endpoint section | Nada reviewed; Mina's AI-draft audit pending |
+| Containment, eradication and recovery | Adam | Not present on fetched branches |
+| Forensic evidence summary | Nader | Not present on fetched branches |
+| Incident timeline, lessons learned, AI statistics | Mina | Not present on fetched branches |
+| Executive briefing and final assembly | Nada | Structure complete; waits for the sections above |
