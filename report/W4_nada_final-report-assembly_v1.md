@@ -14,7 +14,7 @@ List the simulation window in UTC, evidence sources, collection limits, and the 
 
 ## 3. Detection and triage
 
-Insert Mahmoud's human-reviewed endpoint findings and the validated alert dispositions. Link every statement to an evidence ID or log reference.
+Insert Mahmoud's cross-reviewed endpoint findings from `origin/week1/mahmoud-benchmark:week4/W4_mahmoud_detection-and-triage_v1.md`. Nada's review is recorded in `week4/W4_nada_cross-review-mahmoud-detection-triage_v1.md`. Link every statement to an evidence ID or log reference. Preserve the distinction between suspected large outbound transfer and confirmed data loss.
 
 ## 4. Containment, eradication, and recovery
 
@@ -41,7 +41,7 @@ Insert Mina's lessons learned and measurable detection/playbook improvements, ow
 | Section | Owner | Cross-reviewer | Status |
 |---|---|---|---|
 | Executive briefing / assembly | Nada | Mina | Pending simulation |
-| Detection and triage | Mahmoud | Nada | Pending simulation |
+| Detection and triage | Mahmoud | Nada | Nada review complete; Mina AI-draft audit pending |
 | Containment/recovery | Adam | Mahmoud | Pending simulation |
 | Forensics | Nader | Adam | Pending simulation |
 | Timeline / lessons / AI accuracy statistics | Mina | Nader | Pending simulation |
