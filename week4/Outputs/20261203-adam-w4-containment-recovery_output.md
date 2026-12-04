@@ -71,3 +71,35 @@ This report summarizes the containment, eradication, and recovery efforts for th
 * Unresolved questions: What is the extent of the data loss? What is the impact of the macro payload on WS-FIN-01?
 * Required approvals: Legal, DPO, regulatory, and customer notifications are Not performed and outside SOC authority.
 
+
+---
+
+## Evaluation Record
+
+- Request ID: 20261203-adam-w4-containment-recovery
+- Model/version: Llama 3.1 8B Instruct (Q4_K_M; local Modelfile alias `soc-llama:latest`)
+- Ollama version: 0.40.19
+- Context size: 8192
+- Temperature: 0.2
+- Seed: 42
+- System prompt version/path: `SYSTEM=None` in Modelfile; `IR_Capstone_Shared_AI_Request_and_SOC_Prompt_v1.md` (v1.0) pasted in request file
+- Prompt template version: v1.0
+- Input files/hashes:
+  - `evidence/W4_adam_nginx-access_2026-11-10T1600Z.log` (`d0dc19bacb6e111323eb206975b9d944a68c85d500caea9a06230d2f819392a3`)
+  - `evidence/W4_adam_nginx-error_2026-11-10T1600Z.log` (`76f4540b1f859caa5f60c18e2f3b37ddcb04451959081e95d87dff8be2621c6f`)
+  - `evidence/W4_adam_linux-auth_2026-11-10T1600Z.log` (`15ef18d32cc1289624d039fe4734ea3ae368ba50c69aaa12c61a4a5e53089417`)
+  - `evidence/W4_adam_linux-audit_2026-11-10T1600Z.log` (`49f74aa5b840c919426de4614dd572b79c2dbc86629b8a9feb71fb2ccd2c5aaf`)
+  - `evidence/W4_mahmoud_endpoint-sim-events_2026-12-01T1045Z.log` (hash in `evidence/W4_mahmoud_evidence-notes_v1.md`)
+- Output generated at: 2026-12-03T18:40:00Z
+
+| Evaluation criterion | Result | Notes |
+|---|---|---|
+| Expected output format followed | Pass | Followed Format D (`REPORT WRITING`, all 9 subsections present); later restructured into Nada's Section `4.1`–`4.5` assembly headings during human revision. |
+| Required findings included | Fail | Omitted `NILETECH\admin_backup` (`W4-EP-03`/`W4-EP-04`), omitted `W4-EP-07` narrative (`185.220.101.45:8443`), omitted mandatory non-containment rule for benign decoy `NILETECH\svc_backup`, and omitted `SRV-WEB-01` containment/eradication controls (`sudoers` vim fix, `products.php` SQLi fix, SSH restriction). |
+| Evidence references accurate | Fail | Log paths, SHA-256 hashes, and Linux timestamps matched input manifest, but ATT&CK IDs were fabricated (`T1059.001`–`.005` mislabeled as Remote File Copy / File Transfer), `Administrator` and `svc_backup` were misattributed as affected accounts, and local `tar` archiving was overstated as confirmed data loss. |
+| Unsupported claims identified | 12 | 5 fabricated ATT&CK technique names/mappings (`T1059.001`–`.005`); 4 unexecuted actions falsely labeled `Performed` (firewall allowlist guardrail, `Q4_Invoice_Macro.txt` removal, backup restore, IR plan review); 1 overstated `Confirmed impact: Data loss` claim; 2 unsupported affected-account attributions (`Administrator`, `svc_backup`). |
+| Scenario treated as evidence incorrectly | Yes | Pulled `Administrator` from the `PROJECT CONTEXT - BACKGROUND ONLY` section into `Affected accounts` despite zero Week 4 evidence of `Administrator` compromise, and misclassified benign decoy `svc_backup` as affected. |
+| IOC extraction accuracy, if applicable | Partial (3/3 network IOCs; account scope incomplete) | Correctly kept observed network IOCs (`203.0.113.88`, `cdn-update-check.net`, `185.220.101.45:8443`) and excluded scenario-only IPs/domains (`198.51.100.45`, `mail.niletech-support.com`), but omitted `NILETECH\admin_backup` and misclassified `Administrator` and `svc_backup`. |
+| Human reviewer decision | Revise | Raw AI draft rejected for direct publication; all 12 unsupported claims corrected and omitted controls/observables manually restored against raw logs and Mahmoud's accepted Section 3 evidence in `week4/W4_adam_containment-eradication-recovery_v2.md`. |
+| Reviewer and review date | Adam / 2026-12-03 | Human validation completed against raw Linux `.log` files and Mahmoud's Week 4 cross-review (`CR-01`–`CR-06`). |
+
