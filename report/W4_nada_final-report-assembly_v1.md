@@ -2,7 +2,7 @@
 
 - **Assembler:** Nada - Playbook, Detection and Reporting Lead
 - **Version:** v1.0
-- **Status:** Structure ready; do not label final until the Week 4 simulation is complete and cross-reviewed.
+- **Status:** All owner sections are now received and indexed; final report text still requires the listed cross-review corrections/signatures.
 
 ## 1. Executive briefing
 
@@ -18,15 +18,15 @@ Insert Mahmoud's cross-reviewed endpoint findings from `origin/week1/mahmoud-ben
 
 ## 4. Containment, eradication, and recovery
 
-Insert Adam's approved plan. State whether each action was performed, proposed, or not performed; never infer completion from an AI draft.
+Insert Adam's `week4/containment_recovery/week_4_containment_eradication_and_recovery_plan_v2.md`. State whether each action was performed, proposed, or not performed; never infer completion from an AI draft. Mahmoud's review still requires CR-01 through CR-06 closure.
 
 ## 5. Forensic evidence summary
 
-Insert Nader's evidence summary with hashes, collector, source, and timestamp for each artifact.
+Insert Nader's `week4/W4_nader_forensic-evidence-summary_v1.md` and `week4/W4_nader_network-evidence_v1.md`, preserving the separate 2026-11-06, 2026-11-10, and 2026-12-01 evidence episodes and their limitations.
 
 ## 6. Timeline
 
-Insert Mina's finalized UTC timeline. Reconcile conflicts rather than silently adjusting timestamps.
+Insert Mina's `week4/W4_mina_incident-timeline_v1.md`. Reconcile conflicts rather than silently adjusting timestamps; Mina's cross-review/sign-off is still pending.
 
 ## 7. AI-assisted reporting and validation
 
@@ -34,7 +34,7 @@ List each AI request/output used, the model/settings, human reviewer, correction
 
 ## 8. Lessons learned and improvement plan
 
-Insert Mina's lessons learned and measurable detection/playbook improvements, owners, and target dates.
+Insert Mina's `week4/W4_mina_lessons-learned_v1.md` and `week4/W4_mina_ai-accuracy-statistics_v1.md`. Keep the statistics qualified as draft/one-validator results until Nader's cross-review is signed.
 
 ## 9. Sign-off
 
@@ -42,9 +42,18 @@ Insert Mina's lessons learned and measurable detection/playbook improvements, ow
 |---|---|---|---|
 | Executive briefing / assembly | Nada | Mina | Pending simulation |
 | Detection and triage | Mahmoud | Nada | Nada review complete; Mina AI-draft audit pending |
-| Containment/recovery | Adam | Mahmoud | Pending simulation |
-| Forensics | Nader | Adam | Pending simulation |
-| Timeline / lessons / AI accuracy statistics | Mina | Nader | Pending simulation |
+| Containment/recovery | Adam | Mahmoud | v2 received; CR-01..CR-06/sign-off pending |
+| Forensics | Nader | Adam | Received; draft/evidence limitations remain |
+| Timeline / lessons / AI accuracy statistics | Mina | Nader | Received; cross-review and second-validator checks pending |
+
+## Current handoff inventory (2026-12-04 UTC)
+
+| Owner section | Branch/source | Nada action |
+|---|---|---|
+| Mahmoud detection/triage | `origin/week1/mahmoud-benchmark:week4/W4_mahmoud_detection-and-triage_v1.md` | Cross-reviewed; limitations recorded |
+| Adam containment/recovery | `origin/Adam/Week1:week4/containment_recovery/week_4_containment_eradication_and_recovery_plan_v2.md` | Indexed; keep proposed actions distinct from performed evidence |
+| Nader forensics | `origin/Nader:week4/W4_nader_forensic-evidence-summary_v1.md` and network evidence | Indexed; preserve date/telemetry gaps |
+| Mina timeline/lessons/statistics | `origin/mina-week1:week4/` | Indexed; do not call final until cross-review/signatures complete |
 
 ## Current handoff inventory (2026-12-03 UTC)
 

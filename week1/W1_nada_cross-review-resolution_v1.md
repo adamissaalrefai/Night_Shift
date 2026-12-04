@@ -18,7 +18,7 @@
 | Add the benign TR-04 run to Llama and Mistral | **Closed:** Mahmoud ran both models on unchanged TR-04 input/settings; Nada's output review confirms Benign/Low results. | Mahmoud / Nada |
 | Correct TC-05 manifest hash | **Closed:** Mahmoud corrected both TC-05 request manifests to `70de7ad1...b23eb2ca`. | Mahmoud |
 | Add Evaluation Records to Adam Phi-3 raw outputs | Requires a reviewer to validate each output; raw outputs must not be silently edited | Adam and Mina |
-| Attach Adam raw evidence and answer-key files | The branch references files absent from its evidence folder | Adam |
+| Attach Adam raw evidence and answer-key files | **Closed for Week 2:** Adam's raw logs and four answer keys are now present on `origin/Adam/Week1`; request metadata paths still need cleanup. | Adam |
 | Test Nader threat/report prompt modules on Llama | No matching Llama runs use those modules | Nader |
 | Confirm one Ollama version and runner schedule | Team decision, not a documentation inference | Mahmoud, Adam, Nader, Nada |
 

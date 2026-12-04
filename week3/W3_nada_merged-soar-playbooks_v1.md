@@ -22,7 +22,7 @@
 
 ## Open acceptance items
 
-1. Adam revises the brute-force playbook against Mahmoud's six documented corrections.
+1. Adam's `week_3_soar_brute_force_playbook_v2.md` is now present; Mahmoud's v2 re-check/sign-off remains required.
 2. Nader cross-reviews Mina's phishing playbook and test results.
 3. Mahmoud and Mina cross-review Nada's malware tabletop result.
 4. Adam completes cross-review/sign-off of Nader's integration package; Nader's browser UI smoke test remains local/manual because the remote test environment blocked `file://` and localhost.
