@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Night Shift | SOC Case Console</title>
+<style>
+:root{--bg:#f3f6fa;--panel:#fff;--ink:#17263a;--muted:#637287;--line:#dce3eb;--navy:#13243a;--blue:#2864a8;--blue2:#eaf2fb;--green:#18794e;--greenbg:#e8f5ee;--amber:#946200;--amberbg:#fff4d8;--red:#a53b3b;--redbg:#fff0ef;--shadow:0 8px 24px rgba(20,40,65,.07)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Inter,Segoe UI,Arial,sans-serif;color:var(--ink)}
+header{background:var(--navy);color:#fff;padding:18px 26px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}.mark{width:38px;height:38px;border:1px solid #90a6bf;border-radius:11px;display:grid;place-items:center;font-weight:800;color:#d9e7f7}.brand h1{font-size:18px;margin:0;letter-spacing:.2px}.brand p{margin:3px 0 0;color:#bdcbd9;font-size:12px}
+.header-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.tag{font-size:11px;border:1px solid #60748c;color:#dce7f3;border-radius:99px;padding:7px 10px;letter-spacing:.4px}
+main{max-width:1440px;margin:24px auto;padding:0 22px}.notice{border:1px solid #e6c978;background:#fff8e6;color:#755313;padding:12px 15px;border-radius:12px;font-size:13px;margin-bottom:18px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:18px}.kpi,.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}.kpi{padding:15px 17px}.kpi span{display:block;color:var(--muted);font-size:12px}.kpi strong{display:block;font-size:27px;margin-top:6px}
+.layout{display:grid;grid-template-columns:minmax(300px, .95fr) minmax(480px,1.55fr);gap:16px;align-items:start}.panel{padding:18px}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.panel h2{font-size:16px;margin:0}.muted{color:var(--muted);font-size:12px}
+input,select,textarea{font:inherit;color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:10px 11px;background:#fff;width:100%;min-width:0}textarea{min-height:75px;resize:vertical}label{font-size:12px;color:#46576c;display:block;margin-bottom:6px;font-weight:650}.field{margin-bottom:12px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button{border:0;border-radius:9px;padding:10px 13px;font-weight:650;font-size:12px;cursor:pointer;background:var(--blue);color:#fff}button:hover{filter:brightness(.96)}button:disabled{opacity:.42;cursor:not-allowed}.secondary{background:#edf2f7;color:#263b54;border:1px solid var(--line)}.success{background:var(--green);color:white}.warning{background:#fff0cf;color:#755313;border:1px solid #edd28c}.danger{background:var(--redbg);color:var(--red);border:1px solid #efc4c1}.actions{display:flex;gap:8px;flex-wrap:wrap}.search{max-width:210px}
+.case-list{display:flex;flex-direction:column;gap:8px;max-height:560px;overflow:auto}.case-item{border:1px solid var(--line);border-radius:11px;padding:12px;text-align:left;background:#fff;color:var(--ink);width:100%}.case-item.active{border-color:#6f9bc9;background:#f1f7fd}.case-item strong{display:block;font-size:13px;margin-bottom:5px}.case-meta{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:11px}
+.badge{display:inline-block;border-radius:99px;padding:4px 8px;font-size:10px;font-weight:750;letter-spacing:.2px;background:#edf1f5;color:#45566a}.b-high,.b-critical{background:var(--redbg);color:var(--red)}.b-medium{background:var(--amberbg);color:var(--amber)}.b-low{background:var(--greenbg);color:var(--green)}.b-pending{background:var(--amberbg);color:var(--amber)}.b-approved,.b-contained{background:var(--greenbg);color:var(--green)}
+.detail-empty{padding:48px 15px;text-align:center;color:var(--muted)}.detail-title{font-size:19px;font-weight:750;margin:2px 0 6px}.detail-id{font:11px ui-monospace,monospace;color:var(--muted)}.detail-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:15px 0}.datum{background:#f6f8fb;border:1px solid var(--line);border-radius:9px;padding:10px}.datum span{display:block;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.5px}.datum strong{display:block;font-size:12px;margin-top:5px;overflow-wrap:anywhere}
+.section{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}.section h3{font-size:13px;margin:0 0 10px}.section p{font-size:12px;line-height:1.55;color:#40536a;margin:5px 0}.timeline{display:flex;flex-direction:column;gap:10px}.event{border-left:2px solid #b8cce1;padding:2px 0 2px 12px}.event strong{font-size:11px}.event p{margin:3px 0}.event time{font-size:10px;color:var(--muted)}
+.form-card{background:#f8fafc;border:1px solid var(--line);border-radius:11px;padding:13px;margin-top:14px}.form-card h3{margin:0 0 12px;font-size:13px}
+.footer{margin:18px 0 30px;text-align:center;color:var(--muted);font-size:11px}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:540px){main{padding:0 12px}.panel{padding:13px}.grid2,.detail-grid{grid-template-columns:1fr 1fr}.kpis{gap:8px}.kpi{padding:12px}.kpi strong{font-size:22px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><div class="mark">NS</div><div><h1>Night Shift · SOC Case Console</h1><p>Week 3 mock workflow / incident ticketing</p></div></div>
+  <div class="header-right"><span class="tag">OFFLINE DEMO</span><span class="tag">NO LIVE CONNECTORS</span></div>
+</header>
+<main>
+  <div class="notice"><strong>Demonstration only.</strong> This board stores data in this browser profile. Enrichment is simulated. Approving or recording a response does not change a firewall, endpoint, account, mailbox or server.</div>
+  <section class="kpis">
+    <div class="kpi"><span>Total cases</span><strong id="kTotal">0</strong></div>
+    <div class="kpi"><span>Open cases</span><strong id="kOpen">0</strong></div>
+    <div class="kpi"><span>Awaiting approval</span><strong id="kPending">0</strong></div>
+    <div class="kpi"><span>Contained (mock)</span><strong id="kContained">0</strong></div>
+  </section>
+  <div class="layout">
+    <section class="panel">
+      <div class="panel-head"><div><h2>Incident queue</h2><div class="muted">Select a case to inspect and process</div></div><input class="search" id="search" placeholder="Search cases…" oninput="renderList()"></div>
+      <div class="case-list" id="caseList"></div>
+      <div class="form-card">
+        <h3>Create incident</h3>
+        <form id="createForm">
+          <div class="field"><label for="newTitle">Title</label><input id="newTitle" required placeholder="Short incident summary"></div>
+          <div class="grid2">
+            <div class="field"><label for="newType">Incident type</label><select id="newType"><option>Data Exfiltration</option><option>Brute Force</option><option>Phishing</option><option>Malware</option><option>Unclassified</option></select></div>
+            <div class="field"><label for="newSeverity">Severity</label><select id="newSeverity"><option>Critical</option><option selected>High</option><option>Medium</option><option>Low</option></select></div>
+          </div>
+          <div class="grid2">
+            <div class="field"><label for="newOwner">Assigned owner</label><select id="newOwner"><option>Nader</option><option>Mahmoud</option><option>Adam</option><option>Mina</option><option>Nada</option><option>SOC Analyst</option></select></div>
+            <div class="field"><label for="newAsset">Affected asset</label><input id="newAsset" placeholder="Hostname / IP"></div>
+          </div>
+          <div class="field"><label for="newEvidence">Evidence references</label><textarea id="newEvidence" placeholder="File path + event/line IDs. Write Unknown if unavailable."></textarea></div>
+          <button type="submit">Create case</button>
+        </form>
+      </div>
+    </section>
+    <section class="panel" id="detailPanel">
+      <div class="detail-empty">Select a case from the queue, or create a new incident.</div>
+    </section>
+  </div>
+  <div class="footer">Night_Shift · Week 3 · Local mock ticketing prototype · Export your cases before clearing browser data.</div>
+</main>
+<script src="workflow-core.js"></script>
+<script>
+"use strict";
+const STORAGE_KEY = "night_shift_week3_mock_cases_v1";
+const Core = window.NightShiftWorkflowCore;
+let selectedId = null;
+let tickets = loadTickets();
+
+function esc(v){return String(v ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function now(){return new Date().toISOString();}
+function makeSeed(){
+  const at=now();
+  return [{
+    id:"MOCK-CASE-2026-1106-EXFIL01",
+    title:"Suspected large outbound HTTPS POST",
+    type:"Data Exfiltration",
+    severity:"High",
+    sourceSeverity:"Critical (IDS-06 label; not independently validated)",
+    status:"New",
+    owner:"Nader",
+    asset:"WS-FIN-01 / 10.10.10.15",
+    source:"10.10.10.15",
+    destination:"185.220.101.45:8443",
+    observedAt:"2026-11-06T08:48:12Z",
+    summary:"Synthetic Week 3 endpoint test and Week 2 network evidence notes describe a 54,829,100-byte outbound HTTPS POST to 185.220.101.45:8443. Treat as suspected activity pending evidence validation.",
+    evidence:"evidence/W3_mahmoud_soar-exfil-testcase_2026-11-13T1000Z.log: [EXFIL-01]–[EXFIL-04]; week2/W2_nader_network-analysis_v1.md: FW-04, IDS-06, LINE-04.",
+    limitations:"Synthetic test data. Week 2 inputs are human-readable summaries, not native PCAP/Zeek/Suricata exports. Archive contents were not inspected; data loss is not confirmed. TI is simulated/not evidenced. The username/path are not independently established by Week 2 network-only evidence. Evidence date 2026-11-06 differs from the unified scenario window 2026-11-10. The sample hash is a placeholder, not a validated archive hash.",
+    approval:null,
+    response:null,
+    enrichment:null,
+    closure:null,
+    events:[{at,actor:"System",text:"Demo case loaded. No live alert or response system is connected."}]
+  }];
+}
+function loadTickets(){
+  try{const raw=localStorage.getItem(STORAGE_KEY);if(raw){const parsed=JSON.parse(raw);if(Array.isArray(parsed))return parsed;}}catch(e){}
+  return makeSeed();
+}
+function save(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(tickets));}catch(e){alert("Could not save in browser storage. Export the JSON and check browser privacy settings.");}}
+function statusClass(s){return s==="Approval Pending"?"b-pending":s==="Contained (Mock)"?"b-contained":s==="Closed"?"b-low":"";}
+function severityClass(s){return "b-"+String(s||"").toLowerCase();}
+function selected(){return tickets.find(t=>t.id===selectedId)||null;}
+function updateTicket(id,fn){const i=tickets.findIndex(t=>t.id===id);if(i<0)return;try{tickets[i]=fn(tickets[i]);save();render();}catch(e){alert(e.message);}}
+function render(){
+  document.getElementById("kTotal").textContent=tickets.length;
+  document.getElementById("kOpen").textContent=tickets.filter(t=>t.status!=="Closed").length;
+  document.getElementById("kPending").textContent=tickets.filter(t=>t.approval?.status==="Pending").length;
+  document.getElementById("kContained").textContent=tickets.filter(t=>t.status==="Contained (Mock)").length;
+  if(!selectedId && tickets.length)selectedId=tickets[0].id;
+  renderList();renderDetails();
+}
+function renderList(){
+  const q=(document.getElementById("search")?.value||"").toLowerCase();
+  const list=tickets.filter(t=>(t.id+" "+t.title+" "+t.type+" "+t.asset+" "+t.status).toLowerCase().includes(q));
+  document.getElementById("caseList").innerHTML=list.length?list.map(t=>`
+    <button class="case-item ${t.id===selectedId?"active":""}" onclick="selectCase('${esc(t.id)}')">
+      <strong>${esc(t.title)}</strong>
+      <div class="case-meta"><span>${esc(t.id)}</span><span class="badge ${severityClass(t.severity)}">${esc(t.severity)}</span></div>
+      <div class="case-meta" style="margin-top:8px"><span>${esc(t.type)}</span><span class="badge ${statusClass(t.status)}">${esc(t.status)}</span></div>
+    </button>`).join(""):`<div class="detail-empty">No matching cases.</div>`;
+}
+function selectCase(id){selectedId=id;render();}
+function renderDetails(){
+  const t=selected();
+  const panel=document.getElementById("detailPanel");
+  if(!t){panel.innerHTML='<div class="detail-empty">Select a case from the queue.</div>';return;}
+  const pending=t.approval?.status==="Pending";
+  const approved=t.approval?.status==="Approved";
+  const closed=t.status==="Closed";
+  panel.innerHTML=`
+    <div class="panel-head"><div><div class="detail-id">${esc(t.id)}</div><div class="detail-title">${esc(t.title)}</div><div class="muted">${esc(t.type)} · Owner: ${esc(t.owner)}</div></div><span class="badge ${statusClass(t.status)}">${esc(t.status)}</span></div>
+    <div class="actions">
+      <button class="secondary" onclick="markTriaged()" ${closed||t.status!=="New"?"disabled":""}>Mark triaged</button>
+      <button class="secondary" onclick="runEnrichment()" ${closed?"disabled":""}>Run simulated enrichment</button>
+      <button class="secondary" onclick="exportJSON()">Export JSON</button>
+      <button class="danger" onclick="resetDemo()">Reset demo data</button>
+    </div>
+    <div class="detail-grid">
+      <div class="datum"><span>Severity</span><strong>${esc(t.severity)}</strong></div>
+      <div class="datum"><span>Source alert severity</span><strong>${esc(t.sourceSeverity||"Not supplied")}</strong></div>
+      <div class="datum"><span>Observed at (UTC)</span><strong>${esc(t.observedAt||"Unknown")}</strong></div>
+      <div class="datum"><span>Affected asset</span><strong>${esc(t.asset||"Unknown")}</strong></div>
+      <div class="datum"><span>Source</span><strong>${esc(t.source||"Unknown")}</strong></div>
+      <div class="datum"><span>Destination</span><strong>${esc(t.destination||"Unknown")}</strong></div>
+    </div>
+    <div class="section"><h3>Analyst summary</h3><p>${esc(t.summary||"No summary supplied.")}</p></div>
+    <div class="section"><h3>Evidence references</h3><p>${esc(t.evidence||"Unknown")}</p></div>
+    <div class="section"><h3>Evidence limitations</h3><p>${esc(t.limitations||"None recorded.")}</p></div>
+    ${t.enrichment?`<div class="section"><h3>Enrichment</h3><p><span class="badge b-pending">${esc(t.enrichment.status)}</span></p><p>${esc(t.enrichment.note)}</p></div>`:""}
+    <div class="form-card">
+      <h3>Approval-gated response</h3>
+      <div class="field"><label for="actionSelect">Proposed action</label><select id="actionSelect" ${closed||pending||approved?"disabled":""}><option>Temporary external IP block — 24h (conditional policy)</option><option>Isolate WS-FIN-01 from user VLAN</option><option>Quarantine suspected archive after forensic copy</option><option>Disable affected user account</option><option>Escalate to Tier 2 for investigation</option></select></div>
+      <div class="actions"><button class="warning" onclick="requestApproval()" ${closed||pending||approved?"disabled":""}>Request approval</button></div>
+      ${pending?`<div class="section"><p><span class="badge b-pending">Approval pending</span> Action: ${esc(t.approval.action)}</p><div class="grid2"><div class="field"><label for="approver">Approver name</label><input id="approver" placeholder="SOC Lead / Incident Commander"></div><div class="field"><label for="approvalNote">Decision rationale</label><input id="approvalNote" placeholder="Evidence and business impact"></div></div><div class="actions"><button class="success" onclick="approveAction()">Approve</button><button class="danger" onclick="rejectAction()">Reject</button></div></div>`:""}
+      ${approved?`<div class="section"><p><span class="badge b-approved">Approved</span> ${esc(t.approval.action)} — by ${esc(t.approval.approver)}</p><p>${esc(t.approval.note)}</p><button class="success" onclick="mockExecute()" ${t.response?.executed?"disabled":""}>Record mock execution</button></div>`:""}
+      ${t.approval?.status==="Rejected"?`<div class="section"><p><span class="badge b-high">Rejected</span> ${esc(t.approval.action)} — ${esc(t.approval.note)}</p></div>`:""}
+      ${t.response?.executed?`<div class="section"><h3>Response record</h3><p><span class="badge b-contained">MOCK ONLY</span> ${esc(t.response.action)}</p><p>${esc(t.response.result)}</p></div>`:""}
+    </div>
+    <div class="form-card">
+      <h3>Close case</h3>
+      <div class="field"><label for="closureNote">Closure note</label><textarea id="closureNote" placeholder="State what was reviewed, what remains unknown, and why the case can be closed."></textarea></div>
+      <button class="secondary" onclick="closeSelected()" ${closed?"disabled":""}>Close case</button>
+    </div>
+    <div class="section"><h3>Audit timeline</h3><div class="timeline">${(t.events||[]).slice().reverse().map(e=>`<div class="event"><strong>${esc(e.actor)}</strong><p>${esc(e.text)}</p><time>${esc(e.at)}</time></div>`).join("")}</div></div>
+  `;
+}
+function markTriaged(){updateTicket(selectedId,t=>Core.markTriaged(t,"Nader",now()));}
+function runEnrichment(){updateTicket(selectedId,t=>Core.addSimulatedEnrichment(t,"Nader",now()));}
+function requestApproval(){const action=document.getElementById("actionSelect").value;updateTicket(selectedId,t=>Core.requestApproval(t,action,"Nader",now()));}
+function approveAction(){const a=document.getElementById("approver").value;const n=document.getElementById("approvalNote").value;updateTicket(selectedId,t=>Core.approve(t,a,n,now()));}
+function rejectAction(){const a=document.getElementById("approver").value;const n=document.getElementById("approvalNote").value;updateTicket(selectedId,t=>Core.reject(t,a,n,now()));}
+function mockExecute(){updateTicket(selectedId,t=>Core.recordMockExecution(t,"Nader",now()));}
+function closeSelected(){const n=document.getElementById("closureNote").value;updateTicket(selectedId,t=>Core.closeCase(t,"SOC Analyst",n,now()));}
+function exportJSON(){
+  const blob=new Blob([JSON.stringify({exportedAt:now(),mode:"MOCK_ONLY",cases:tickets},null,2)],{type:"application/json"});
+  const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="night-shift-mock-cases.json";a.click();URL.revokeObjectURL(url);
+}
+function resetDemo(){if(!confirm("Reset all local cases to the original demo case? Export first if you need to keep them."))return;tickets=makeSeed();selectedId=tickets[0].id;save();render();}
+document.getElementById("createForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const id="MOCK-CASE-"+new Date().toISOString().replace(/[-:TZ.]/g,"").slice(0,14)+"-"+String(tickets.length+1).padStart(2,"0");
+  const t={id,title:document.getElementById("newTitle").value.trim(),type:document.getElementById("newType").value,severity:document.getElementById("newSeverity").value,status:"New",owner:document.getElementById("newOwner").value,asset:document.getElementById("newAsset").value.trim()||"Unknown",source:"Unknown",destination:"Unknown",observedAt:"Unknown",summary:"New case created manually in the offline mock ticketing board.",evidence:document.getElementById("newEvidence").value.trim()||"Unknown",limitations:"No source evidence has been independently validated yet.",approval:null,response:null,enrichment:null,closure:null,events:[{at:now(),actor:"Nader",text:"Case created in local mock ticketing prototype."}]};
+  tickets.unshift(t);selectedId=id;save();e.target.reset();render();
+});
+render();
+</script>
+</body>
+</html>
